@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://bwi44om6gyc5p"]
+
+[ext_resource type="Script" uid="uid://ctray8xwg7nm3" path="res://scripts/enemy_slime.gd" id="1_khk2i"]
+[ext_resource type="Texture2D" uid="uid://c1b7dm0iuas6h" path="res://assets/images/enemy/ghost_sprite.png" id="2_y5ckx"]
+[ext_resource type="PackedScene" uid="uid://bksgx582c5tgr" path="res://scenes/health_bar.tscn" id="4_y5ckx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ecc73"]
+atlas = ExtResource("2_y5ckx")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_afdiv"]
+atlas = ExtResource("2_y5ckx")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mo75l"]
+atlas = ExtResource("2_y5ckx")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_24adn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ecc73")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_afdiv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mo75l")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_371uh"]
+size = Vector2(34.000004, 44.666664)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6xinc"]
+radius = 206.3336
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y5ckx"]
+size = Vector2(34, 44.666668)
+
+[node name="enemy_slime" type="CharacterBody2D" unique_id=1388789554]
+scale = Vector2(3, 3)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_khk2i")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1293592216]
+position = Vector2(0.6666667, 0)
+sprite_frames = SubResource("SpriteFrames_24adn")
+animation = &"idle"
+frame_progress = 0.0092068445
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1786550891]
+position = Vector2(0.3333324, 1.333334)
+shape = SubResource("RectangleShape2D_371uh")
+
+[node name="Sight" type="Area2D" parent="." unique_id=699599201]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sight" unique_id=184389508]
+shape = SubResource("CircleShape2D_6xinc")
+
+[node name="HealthBar" parent="." unique_id=225008691 instance=ExtResource("4_y5ckx")]
+position = Vector2(-9, -28.666668)
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=563558666]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1263005344]
+position = Vector2(0.3333324, 1.333334)
+shape = SubResource("RectangleShape2D_y5ckx")
+
+[node name="AttackTimer" type="Timer" parent="." unique_id=279487400]
+
+[connection signal="body_entered" from="Sight" to="." method="_on_sight_body_entered"]
+[connection signal="body_exited" from="Sight" to="." method="_on_sight_body_exited"]
+[connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]
+[connection signal="body_exited" from="Hitbox" to="." method="_on_hitbox_body_exited"]
+[connection signal="timeout" from="AttackTimer" to="." method="_on_attack_timer_timeout"]

@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cl7cg4oe41oc2"]
+
+[ext_resource type="Script" uid="uid://7a3gfdkpaw1h" path="res://scripts/cure_item.gd" id="1_frna6"]
+[ext_resource type="Texture2D" uid="uid://c2gb444wu88ss" path="res://assets/images/UI/heart_full.png" id="2_cmoy7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6dcyv"]
+size = Vector2(16, 13)
+
+[node name="Cure_Item" type="Area2D" unique_id=1851208990]
+scale = Vector2(4, 4)
+collision_layer = 4
+script = ExtResource("1_frna6")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=866841000]
+texture = ExtResource("2_cmoy7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=715714232]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_6dcyv")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

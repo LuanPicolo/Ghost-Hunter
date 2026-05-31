@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://3gg06nrq606b"]
+
+[ext_resource type="Script" uid="uid://0cnhywadxxr2" path="res://scripts/main.gd" id="1_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://c0q6y2v1h3qkh" path="res://scenes/levels/base_level.tscn" id="1_sugp2"]
+[ext_resource type="PackedScene" uid="uid://d00f4emsw36t4" path="res://scenes/hud.tscn" id="3_sugp2"]
+[ext_resource type="Script" uid="uid://c48wowbo7sual" path="res://scripts/music_player.gd" id="4_jyhfs"]
+
+[node name="Main" type="Node2D" unique_id=253940554]
+script = ExtResource("1_0wfyh")
+
+[node name="LevelRoot" parent="." unique_id=1219268027 instance=ExtResource("1_sugp2")]
+position = Vector2(-66, -62)
+
+[node name="HUD" parent="." unique_id=789038919 instance=ExtResource("3_sugp2")]
+
+[node name="MusicPlayer" type="Node" parent="." unique_id=1899688036]
+script = ExtResource("4_jyhfs")

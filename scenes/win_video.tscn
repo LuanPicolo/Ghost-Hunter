@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dulxw4hi8xl86"]
+
+[ext_resource type="VideoStream" uid="uid://cf2ld06w2i5nx" path="res://assets/videos/VideoOutro.ogv" id="1_g553c"]
+[ext_resource type="Script" uid="uid://bx4uyqh6a2ueq" path="res://scripts/win_video.gd" id="2_4aiab"]
+
+[node name="WinVideo" type="VideoStreamPlayer" unique_id=33566911]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stream = ExtResource("1_g553c")
+autoplay = true
+expand = true
+script = ExtResource("2_4aiab")

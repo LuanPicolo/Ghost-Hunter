@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dilp1y5cqfcxr"]
+
+[ext_resource type="Script" uid="uid://cmul3c48mdrbv" path="res://scripts/boss_health_bar.gd" id="1_6bohj"]
+[ext_resource type="Texture2D" uid="uid://blrv5te3y7h77" path="res://assets/images/UI/LifeBarMiniUnder.png" id="2_ywimu"]
+[ext_resource type="Texture2D" uid="uid://braia3olmp0xy" path="res://assets/images/UI/LifeBarMiniProgress.png" id="3_x84iv"]
+
+[node name="BossHealthBar" type="Node2D" unique_id=225008691 node_paths=PackedStringArray("health_sprite")]
+script = ExtResource("1_6bohj")
+health_sprite = NodePath("Health")
+
+[node name="HealthUnder" type="Sprite2D" parent="." unique_id=1189375259]
+texture = ExtResource("2_ywimu")
+centered = false
+
+[node name="Health" type="Sprite2D" parent="." unique_id=879919176]
+unique_name_in_owner = true
+texture = ExtResource("3_x84iv")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 18, 4)
